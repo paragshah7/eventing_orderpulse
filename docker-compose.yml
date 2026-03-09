@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: orderpulse
+      POSTGRES_PASSWORD: orderpulse
+      POSTGRES_DB: orderpulse
+    ports:
+      - "5432:5432"
+
+  nats:
+    image: nats:latest
+    command: ["-js", "-m", "8222"]
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+
+  # registration:
+  #   build: ./registration
+  #   ports:
+  #     - "8001:8001"
+  #   depends_on:
+  #     - postgres
+  #     - nats
+  #   env_file: .env
+
+  # ingestion:
+  #   build: ./ingestion
+  #   ports:
+  #     - "8002:8002"
+  #   depends_on:
+  #     - nats
+  #   env_file: .env
+
+  # delivery:
+  #   build: ./delivery
+  #   depends_on:
+  #     - nats
+  #     - postgres
+  #   env_file: .env
+
+  # mock_customer:
+  #   build: ./mock_customer
+  #   ports:
+  #     - "8099:8099"
